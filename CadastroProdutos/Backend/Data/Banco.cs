@@ -6,14 +6,14 @@ using System.Text;
 using System.Threading.Tasks;
 using MySqlConnector;
 
-namespace CadastroProdutos.Backend
+namespace CadastroProdutos.Backend.Data
 {
 
     public static class Banco
     {
 
         // String de conexão com os dados do servidor MySQL/MariaDB
-        private static readonly string stringDeConexao = "Server=10.91.45.30;Port=3306;Database=cadastro_produtos;Uid=admin;Pwd=12345678;SslMode=None;Connection Timeout=15;";
+        private static readonly string stringDeConexao = "Server=10.91.45.27;Port=3306;Database=cadastro_produtos;Uid=admin;Pwd=12345678;SslMode=None;Connection Timeout=15;";
 
 
         /// <summary>

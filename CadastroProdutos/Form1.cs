@@ -51,10 +51,10 @@ namespace CadastroProdutos
         {
             // Validar campos obrigatórios
 
-            string  nomeProduto = txtNomeProduto.Text;
-            int     categoriaId = Convert.ToInt32(cmbCategoriaProduto.SelectedValue);
+            string nomeProduto = txtNomeProduto.Text;
+            int categoriaId = Convert.ToInt32(cmbCategoriaProduto.SelectedValue);
             decimal preco = Convert.ToDecimal(txtPrecoProduto.Text);
-            int     quantidade = Convert.ToInt32(txtQuantidadeProduto.Text);
+            int quantidade = Convert.ToInt32(txtQuantidadeProduto.Text);
 
             // Recuperando o radioButton Selecionado método HARD:
             bool situacao = rbAtivado.Checked;
@@ -99,46 +99,13 @@ namespace CadastroProdutos
             caminhoImagem = string.Empty;
         }
 
+        private void listaDeProdutosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
 
-        //private bool ValidarCampos(out decimal preco, out int quantidade)
-        //{
-        //    preco = 0;
-        //    quantidade = 0;
+            FrmListarProdutos frmListarprodutos = new FrmListarProdutos();
 
-        //    // Nome
-        //    if (string.IsNullOrWhiteSpace(txtNomeProduto.Text))
-        //        return Invalido("Informe o nome do produto.", txtNomeProduto);
+            frmListarprodutos.ShowDialog();
 
-        //    // Categoria
-        //    if (cmbCategoriaProduto.SelectedIndex < 0 || cmbCategoriaProduto.SelectedValue == null)
-        //        return Invalido("Selecione uma categoria.", cmbCategoriaProduto);
-
-        //    if (preco <= 0)
-        //        return Invalido("O preço deve ser maior que zero.", txtPrecoProduto);
-
-        //    if (preco > 99999999.99m) // limite do DECIMAL(10,2)
-        //        return Invalido("O preço informado é muito alto.", txtPrecoProduto);
-
-        //    if (quantidade < 0)
-        //        return Invalido("A quantidade não pode ser negativa.", txtQuantidadeProduto);
-
-        //    // Situação
-        //    if (!rbAtivado.Checked && !rbDesativado.Checked)
-        //        return Invalido("Selecione a situação (Ativado ou Desativado).", rbAtivado);
-
-        //    // Imagem
-        //    if (picImagemProduto.Image == null || string.IsNullOrEmpty(caminhoImagem))
-        //        return Invalido("Selecione uma imagem para o produto.", picImagemProduto);
-
-        //    return true;
-        //}
-
-        //private bool Invalido(string mensagem, Control campo)
-        //{
-        //    MessageBox.Show(mensagem, "Validação", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        //    campo.Focus();
-        //    return false;
-        //}
+        }
     }
 }
-

@@ -45,14 +45,18 @@
             txtNomeProduto = new TextBox();
             picImagemProduto = new ReaLTaiizor.Controls.HopePictureBox();
             cmbCategoriaProduto = new ComboBox();
+            menuStrip1 = new MenuStrip();
+            menuToolStripMenuItem = new ToolStripMenuItem();
+            listaDeProdutosToolStripMenuItem = new ToolStripMenuItem();
             gpbSituacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).BeginInit();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // lblNomeProduto
             // 
             lblNomeProduto.AutoSize = true;
-            lblNomeProduto.Location = new Point(25, 18);
+            lblNomeProduto.Location = new Point(25, 42);
             lblNomeProduto.Name = "lblNomeProduto";
             lblNomeProduto.Size = new Size(106, 15);
             lblNomeProduto.TabIndex = 0;
@@ -61,7 +65,7 @@
             // lblImagem
             // 
             lblImagem.AutoSize = true;
-            lblImagem.Location = new Point(654, 9);
+            lblImagem.Location = new Point(654, 33);
             lblImagem.Name = "lblImagem";
             lblImagem.Size = new Size(51, 15);
             lblImagem.TabIndex = 2;
@@ -70,7 +74,7 @@
             // lblcategoria
             // 
             lblcategoria.AutoSize = true;
-            lblcategoria.Location = new Point(25, 77);
+            lblcategoria.Location = new Point(25, 101);
             lblcategoria.Name = "lblcategoria";
             lblcategoria.Size = new Size(61, 15);
             lblcategoria.TabIndex = 0;
@@ -80,7 +84,7 @@
             // 
             gpbSituacao.Controls.Add(rbDesativado);
             gpbSituacao.Controls.Add(rbAtivado);
-            gpbSituacao.Location = new Point(308, 27);
+            gpbSituacao.Location = new Point(308, 51);
             gpbSituacao.Name = "gpbSituacao";
             gpbSituacao.Size = new Size(200, 48);
             gpbSituacao.TabIndex = 4;
@@ -130,7 +134,7 @@
             // lblPreco
             // 
             lblPreco.AutoSize = true;
-            lblPreco.Location = new Point(25, 141);
+            lblPreco.Location = new Point(25, 165);
             lblPreco.Name = "lblPreco";
             lblPreco.Size = new Size(40, 15);
             lblPreco.TabIndex = 0;
@@ -139,7 +143,7 @@
             // lblquantidade
             // 
             lblquantidade.AutoSize = true;
-            lblquantidade.Location = new Point(308, 141);
+            lblquantidade.Location = new Point(308, 165);
             lblquantidade.Name = "lblquantidade";
             lblquantidade.Size = new Size(72, 15);
             lblquantidade.TabIndex = 0;
@@ -154,9 +158,9 @@
             btnSalvar.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSalvar.HoverTextColor = Color.FromArgb(48, 49, 51);
             btnSalvar.InfoColor = Color.FromArgb(144, 147, 153);
-            btnSalvar.Location = new Point(25, 268);
+            btnSalvar.Location = new Point(25, 291);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.PrimaryColor = Color.FromArgb(64, 158, 255);
+            btnSalvar.PrimaryColor = Color.DodgerBlue;
             btnSalvar.Size = new Size(144, 26);
             btnSalvar.SuccessColor = Color.FromArgb(103, 194, 58);
             btnSalvar.TabIndex = 5;
@@ -172,11 +176,11 @@
             btnSelecionarArquivo.DangerColor = Color.FromArgb(245, 108, 108);
             btnSelecionarArquivo.DefaultColor = Color.FromArgb(255, 255, 255);
             btnSelecionarArquivo.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSelecionarArquivo.HoverTextColor = Color.FromArgb(48, 49, 51);
+            btnSelecionarArquivo.HoverTextColor = Color.White;
             btnSelecionarArquivo.InfoColor = Color.FromArgb(144, 147, 153);
-            btnSelecionarArquivo.Location = new Point(570, 187);
+            btnSelecionarArquivo.Location = new Point(570, 211);
             btnSelecionarArquivo.Name = "btnSelecionarArquivo";
-            btnSelecionarArquivo.PrimaryColor = Color.FromArgb(64, 158, 255);
+            btnSelecionarArquivo.PrimaryColor = Color.DodgerBlue;
             btnSelecionarArquivo.Size = new Size(218, 26);
             btnSelecionarArquivo.SuccessColor = Color.FromArgb(103, 194, 58);
             btnSelecionarArquivo.TabIndex = 5;
@@ -200,7 +204,7 @@
             // 
             // txtQuantidadeProduto
             // 
-            txtQuantidadeProduto.Location = new Point(308, 159);
+            txtQuantidadeProduto.Location = new Point(308, 183);
             txtQuantidadeProduto.Name = "txtQuantidadeProduto";
             txtQuantidadeProduto.Size = new Size(234, 23);
             txtQuantidadeProduto.TabIndex = 1;
@@ -208,7 +212,7 @@
             // 
             // txtPrecoProduto
             // 
-            txtPrecoProduto.Location = new Point(25, 159);
+            txtPrecoProduto.Location = new Point(25, 183);
             txtPrecoProduto.Name = "txtPrecoProduto";
             txtPrecoProduto.Size = new Size(234, 23);
             txtPrecoProduto.TabIndex = 1;
@@ -216,7 +220,7 @@
             // 
             // txtNomeProduto
             // 
-            txtNomeProduto.Location = new Point(25, 36);
+            txtNomeProduto.Location = new Point(25, 60);
             txtNomeProduto.Name = "txtNomeProduto";
             txtNomeProduto.Size = new Size(234, 23);
             txtNomeProduto.TabIndex = 1;
@@ -224,7 +228,7 @@
             // picImagemProduto
             // 
             picImagemProduto.BackColor = Color.FromArgb(192, 196, 204);
-            picImagemProduto.Location = new Point(570, 27);
+            picImagemProduto.Location = new Point(570, 51);
             picImagemProduto.Name = "picImagemProduto";
             picImagemProduto.PixelOffsetType = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
             picImagemProduto.Size = new Size(218, 154);
@@ -237,17 +241,40 @@
             // cmbCategoriaProduto
             // 
             cmbCategoriaProduto.FormattingEnabled = true;
-            cmbCategoriaProduto.Location = new Point(25, 95);
+            cmbCategoriaProduto.Location = new Point(25, 119);
             cmbCategoriaProduto.Name = "cmbCategoriaProduto";
             cmbCategoriaProduto.Size = new Size(174, 23);
             cmbCategoriaProduto.TabIndex = 7;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { menuToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 8;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // menuToolStripMenuItem
+            // 
+            menuToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { listaDeProdutosToolStripMenuItem });
+            menuToolStripMenuItem.Name = "menuToolStripMenuItem";
+            menuToolStripMenuItem.Size = new Size(50, 20);
+            menuToolStripMenuItem.Text = "Menu";
+            // 
+            // listaDeProdutosToolStripMenuItem
+            // 
+            listaDeProdutosToolStripMenuItem.Name = "listaDeProdutosToolStripMenuItem";
+            listaDeProdutosToolStripMenuItem.Size = new Size(165, 22);
+            listaDeProdutosToolStripMenuItem.Text = "Lista de Produtos";
+            listaDeProdutosToolStripMenuItem.Click += listaDeProdutosToolStripMenuItem_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(800, 306);
+            ClientSize = new Size(800, 329);
             Controls.Add(cmbCategoriaProduto);
             Controls.Add(picImagemProduto);
             Controls.Add(btnSelecionarArquivo);
@@ -261,12 +288,16 @@
             Controls.Add(lblPreco);
             Controls.Add(lblcategoria);
             Controls.Add(lblNomeProduto);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             gpbSituacao.ResumeLayout(false);
             gpbSituacao.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).EndInit();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -290,5 +321,8 @@
         private TextBox txtNomeProduto;
         private ReaLTaiizor.Controls.HopePictureBox picImagemProduto;
         private ComboBox cmbCategoriaProduto;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem menuToolStripMenuItem;
+        private ToolStripMenuItem listaDeProdutosToolStripMenuItem;
     }
 }

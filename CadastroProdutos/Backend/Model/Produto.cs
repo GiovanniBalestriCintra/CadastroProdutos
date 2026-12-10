@@ -1,4 +1,5 @@
-﻿using MySqlConnector;
+﻿using CadastroProdutos.Backend.Data;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,6 +40,8 @@ namespace CadastroProdutos.Backend.Model
         public string Nome { get; set; }
 
         public int IdCategoria { get; set; }
+
+        public string nomeCategoria { get; set; }
 
         public decimal Preco { get; set; }
 
@@ -113,5 +116,79 @@ namespace CadastroProdutos.Backend.Model
         }
 
 
+        /// <summary>
+        /// Lista os produtos cadastrados, incluindo o nome da categoria.
+        /// Retorna uma lista de objetos Produto.
+        /// </summary>
+        /// <summary>
+        /// Lista os produtos cadastrados, incluindo o nome da categoria.
+        /// Retorna uma lista de objetos Produto.
+        /// </summary>
+        public static List<Produto> ListarProdutos()
+        {
+            List<Produto> produtos = new List<Produto>();
+
+            string sql = @"
+        SELECT
+            p.id,
+            p.nome,
+            p.categoria,
+            c.nome as nomeCategoria,
+            p.preco,
+            p.quantidade,
+            p.ativo,
+            p.imagemUrl,
+            p.imagemBlob,
+            p.imagemServidor
+        FROM produto p
+        INNER JOIN categoria c ON p.categoria = c.id
+        ORDER BY p.nome;
+    ";
+
+            using (MySqlCommand comando = new MySqlCommand(sql))
+            {
+                using (MySqlDataReader reader = Banco.ExecutarConsulta(comando))
+                {
+                    if (reader == null)
+                    {
+                        throw new Exception("Erro ao executar a consulta SQL. O leitor de dados retornou nulo.");
+                    }
+
+                    while (reader.Read())
+                    {
+                        Produto produto = new Produto(
+                            reader.GetInt32("id"),
+                            reader.GetString("nome"),
+                            reader.GetInt32("categoria"),
+                            reader.GetDecimal("preco"),
+                            reader.GetInt32("quantidade"),
+                            reader.GetBoolean("ativo"),
+
+                            reader.IsDBNull(reader.GetOrdinal("imagemUrl"))
+                                ? null
+                                : reader.GetString("imagemUrl"),
+
+                            reader.IsDBNull(reader.GetOrdinal("imagemBlob"))
+                                ? null
+                                : (byte[])reader["imagemBlob"],
+
+                            reader.IsDBNull(reader.GetOrdinal("imagemServidor"))
+                                ? null
+                                : reader.GetString("imagemServidor")
+                        );
+
+                        produto.nomeCategoria = reader.GetString("nomeCategoria");
+
+                        produtos.Add(produto);
+                    }
+                }
+            }
+
+            return produtos;
+        }
+
     }
+
+
 }
+
